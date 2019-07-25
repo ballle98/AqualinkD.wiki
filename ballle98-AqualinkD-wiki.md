@@ -18,7 +18,7 @@ rebuild the code with debug symbols, and turn on address sanitize (we're looking
 `make install`
 
 when it crashes "sudo -i" to become root, run gbd and dump the back trace with the bt command
-`cd /var/lib/coredumps/`
-`ls`
-`gdb /home/pi/git/AqualinkD/release/aqualinkd core-aqualinkd-sig11-user0-group0-pid386-time1554347133`
-`bt`
+`cd /var/lib/coredumps/
+ls
+gdb /home/pi/git/AqualinkD/release/aqualinkd core-aqualinkd-sig11-user0-group0-pid386-time1554347133
+bt`
