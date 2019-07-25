@@ -1,5 +1,20 @@
 # Install, Configuration
-see https://github.com/sfeakes/AqualinkD/wiki
+see also https://github.com/sfeakes/AqualinkD/wiki
+
+## Install
+
+    sudo apt-get install git
+    cd ~
+    mkdir git
+    cd git
+    git clone https://github.com/ballle98/AqualinkD.git
+    make clean
+    make
+    sudo make install
+
+## run in foreground with logging
+
+    release/aqualinkd -v -d -c /etc/aqualinkd.conf
 
 # Developer instructions
 ## Cross Compile and Eclipse IDE
@@ -14,11 +29,12 @@ You can follow these instructions to enable core files https://pve.proxmox.com/w
 
 rebuild the code with debug symbols, and turn on address sanitize (we're looking for memory corruption)
 
-> make DBG="-g -O0 -fsanitize=address -static-libasan"
-> make install
+    make DBG="-g -O0 -fsanitize=address -static-libasan"
+    make install
 
 when it crashes "sudo -i" to become root, run gbd and dump the back trace with the bt command
-> cd /var/lib/coredumps/
-> ls
-> gdb /home/pi/git/AqualinkD/release/aqualinkd core-aqualinkd-sig11-user0-group0-pid386-time1554347133
-> bt
+
+    cd /var/lib/coredumps/
+    ls
+    gdb /home/pi/git/AqualinkD/release/aqualinkd core-aqualinkd-sig11-user0-group0-pid386-time1554347133
+    bt
