@@ -43,7 +43,10 @@ see also https://github.com/sfeakes/AqualinkD/wiki
    1. Synchronise header file and library versions with c:\SysGCC\Raspberry\TOOLS\UpdateSysroot.exe
 2. import project from github 
 3. configure as makefile project
-4. Use these instructions to configure the toolchain https://stackoverflow.com/questions/27180771/how-to-configure-a-particular-gcc-cross-toolchain-in-eclipse-cdt
+4. Use these instructions to configure the toolchain https://stackoverflow.com/a/27180772/454658
+   1. Unfortunately it's not obvious or intuitive, how to set the properties for a particular (cross-)toolchain, that should be bound to a project.  To make these property settings available, first go to the C++ Build/Builder Settings Tab in the project properties dialog and check the Generate Makefiles automatically option. Don't click the Apply or OK button now! 
+   1. Proceed to the C++ Build->Settings sub page and fill in the cross-toolchain prefix, and path where the binaries are actually located.
+   1. Go back to the C++ Build/Builder Settings Tab and uncheck the Generate Makefiles automatically
 
 ## Enable Core Dumps
 
