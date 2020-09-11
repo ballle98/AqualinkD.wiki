@@ -40,13 +40,17 @@ see also https://github.com/sfeakes/AqualinkD/wiki
 ## Cross Compile and Eclipse IDE
 1. start with these instructions https://www.cososo.co.uk/2015/12/cross-development-using-eclipse-and-gcc-for-the-rpi/
    1. Install GCC Cross compiler from http://gnutoolchains.com/raspberry/
-   1. Synchronise header file and library versions with c:\SysGCC\Raspberry\TOOLS\UpdateSysroot.exe
+   2. Synchronise header file and library versions with c:\SysGCC\Raspberry\TOOLS\UpdateSysroot.exe
 2. import project from github 
 3. configure as makefile project
 4. Use these instructions to configure the toolchain https://stackoverflow.com/a/27180772/454658
    1. Unfortunately it's not obvious or intuitive, how to set the properties for a particular (cross-)toolchain, that should be bound to a project.  To make these property settings available, first go to the C++ Build/Builder Settings Tab in the project properties dialog and check the Generate Makefiles automatically option. Don't click the Apply or OK button now! 
-   1. Proceed to the C++ Build->Settings sub page and fill in the cross-toolchain prefix, and path where the binaries are actually located.
-   1. Go back to the C++ Build/Builder Settings Tab and uncheck the Generate Makefiles automatically
+   2. Proceed to the C++ Build->Settings sub page and fill in the cross-toolchain prefix, and path where the binaries are actually located.
+   3. Go back to the C++ Build/Builder Settings Tab and uncheck the Generate Makefiles automatically
+5. Configure Build Output Parser compiler pattern https://help.eclipse.org/2020-06/index.jsp?topic=%2Forg.eclipse.cdt.doc.user%2Fconcepts%2Fcdt_c_scanner_discovery.htm
+   1. Go to either "Window -> Preferences -> C/C++ -> Build -> Settings -> Discovery Tab -> CDT GCC Build Output Parser" or "Project -> Properties -> C/C++ General -> Preprocessor Include... -> Providers -> CDT GCC Build Output Parser"
+   2. Change compiler pattern to add wildcard match in front of gcc so it will match arm-linux-gnueabihf-gcc `(.*g?cc)|(.*[gc]\+\+)|(clang)`
+   3. When you build you should see wrench icons on the c files and the grey out sections in the editor related to #ifdef should be correct.  Note you may need to change the active build configuration or select "Project -> C/C++ Index -> Rebuild"
 
 ## Enable Core Dumps
 
