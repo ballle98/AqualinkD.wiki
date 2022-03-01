@@ -39,8 +39,13 @@ see also https://github.com/sfeakes/AqualinkD/wiki
 # Developer instructions
 ## Cross Compile and Eclipse IDE
 1. start with these instructions https://www.cososo.co.uk/2015/12/cross-development-using-eclipse-and-gcc-for-the-rpi/
-   1. Install GCC Cross compiler from http://gnutoolchains.com/raspberry/
-   2. Synchronise header file and library versions with c:\SysGCC\Raspberry\TOOLS\UpdateSysroot.exe
+   1. Install GCC Cross compiler from http://gnutoolchains.com/raspberry/ (alternatively you can get the toolchain here https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-a/downloads)
+   2. Synchronise header file and library versions 
+      1. with older versions of the tool chain use c:\SysGCC\Raspberry\TOOLS\UpdateSysroot.bat
+      2. With newer versions download and install https://sysprogs.com/SmarTTY/download/ then execute something like this to update sysroot
+
+`"C:\Program Files (x86)\Sysprogs\SmarTTY\SmarTTY.exe" /UpdateSysroot:C:\SysGCC\raspberry64\aarch64-linux-gnu\sysroot`
+
 2. import project from github 
 3. configure as makefile project
 4. Use these instructions to configure the toolchain https://stackoverflow.com/a/27180772/454658
