@@ -36,6 +36,10 @@ see also https://github.com/sfeakes/AqualinkD/wiki
 
     release/aqualinkd -v -d -c /etc/aqualinkd.conf
 
+## capture logs from the browser
+
+go to the debug page http://[ip address]/debug.html (see https://github.com/sfeakes/AqualinkD#all-web-interfaces)
+
 # Developer instructions
 ## Cross Compile and Eclipse IDE
 1. start with these instructions based on https://www.cososo.co.uk/2015/12/cross-development-using-eclipse-and-gcc-for-the-rpi/
