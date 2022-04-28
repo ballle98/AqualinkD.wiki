@@ -34,7 +34,8 @@ see also https://github.com/sfeakes/AqualinkD/wiki
 
 ## run in foreground with logging
 
-    release/aqualinkd -v -d -c /etc/aqualinkd.conf
+    sudo systemctl stop aqualinkd
+    sudo release/aqualinkd -v -d -c /etc/aqualinkd.conf
 
 ## capture logs from the browser
 
