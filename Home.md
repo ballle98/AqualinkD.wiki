@@ -1,6 +1,5 @@
 - [Install, Configuration](#install-configuration)
   * [Install](#install)
-  * [Install dev/rebase-1.3.x](#install-devrebase-13x)
   * [run in foreground with logging](#run-in-foreground-with-logging)
 - [Developer instructions](#developer-instructions)
   * [Cross Compile and Eclipse IDE](#cross-compile-and-eclipse-ide)
