@@ -20,18 +20,6 @@ see also https://github.com/sfeakes/AqualinkD/wiki
     make
     sudo make install
 
-## Install dev/rebase-1.3.x
-
-    sudo apt-get install git
-    cd ~
-    mkdir git
-    cd git
-    git clone https://github.com/ballle98/AqualinkD.git
-    git checkout dev/rebase-1.3.x
-    make clean
-    make
-    sudo make install
-
 ## run in foreground with logging
 
     sudo systemctl stop aqualinkd
