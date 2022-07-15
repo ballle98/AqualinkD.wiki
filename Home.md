@@ -4,6 +4,7 @@
 - [Developer instructions](#developer-instructions)
   * [Cross Compile and Eclipse IDE](#cross-compile-and-eclipse-ide)
   * [Enable Core Dumps](#enable-core-dumps)
+  * [capture logs from the browser](#capture-logs-from-the-browser)
 
 # Install, Configuration
 see also https://github.com/sfeakes/AqualinkD/wiki
