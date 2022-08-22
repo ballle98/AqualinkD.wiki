@@ -46,7 +46,14 @@ go to the debug page http://[ip address]/debug.html (see https://github.com/sfea
    2. Proceed to the C++ Build->Settings sub page and fill in the cross-toolchain prefix, and path where the binaries are actually located.
 ![image](https://user-images.githubusercontent.com/2252524/186009076-e33adce5-842b-43b7-8159-09308cdd9298.png)
 
-   3. Go back to the C++ Build/Builder Settings Tab and uncheck the Generate Makefiles automatically
+   3. Go back to the "C++ Build:Builder Settings" Tab and uncheck the Generate Makefiles automatically
+   4. Override the compiler in "C++ Build:Behavior" Tab.  Build arguments set to 
+
+`CC=aarch64-linux-gnu-gcc GCCFLAGS="-Wall -g -O0 -fsanitize=address -static-libasan" -j`
+
+![image](https://user-images.githubusercontent.com/2252524/186011589-3283dd89-9c5d-4047-808b-c51764fffa61.png)
+
+
 5. Configure Build Output Parser compiler pattern https://help.eclipse.org/2020-06/index.jsp?topic=%2Forg.eclipse.cdt.doc.user%2Fconcepts%2Fcdt_c_scanner_discovery.htm
    1. Go to either "Window -> Preferences -> C/C++ -> Build -> Settings -> Discovery Tab -> CDT GCC Build Output Parser" or "Project -> Properties -> C/C++ General -> Preprocessor Include... -> Providers -> CDT GCC Build Output Parser"
    2. Change compiler pattern to add wildcard match in front of gcc so it will match arm-linux-gnueabihf-gcc `(.*g?cc)|(.*[gc]\+\+)|(clang)`
