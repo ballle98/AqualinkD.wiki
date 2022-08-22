@@ -54,7 +54,7 @@ go to the debug page http://[ip address]/debug.html (see https://github.com/sfea
 ![image](https://user-images.githubusercontent.com/2252524/186011589-3283dd89-9c5d-4047-808b-c51764fffa61.png)
 
 
-5. Configure Build Output Parser compiler pattern https://help.eclipse.org/2020-06/index.jsp?topic=%2Forg.eclipse.cdt.doc.user%2Fconcepts%2Fcdt_c_scanner_discovery.htm
+5. (No longer needed with Eclipse 2022-06) Configure Build Output Parser compiler pattern https://help.eclipse.org/2020-06/index.jsp?topic=%2Forg.eclipse.cdt.doc.user%2Fconcepts%2Fcdt_c_scanner_discovery.htm
    1. Go to either "Window -> Preferences -> C/C++ -> Build -> Settings -> Discovery Tab -> CDT GCC Build Output Parser" or "Project -> Properties -> C/C++ General -> Preprocessor Include... -> Providers -> CDT GCC Build Output Parser"
    2. Change compiler pattern to add wildcard match in front of gcc so it will match arm-linux-gnueabihf-gcc `(.*g?cc)|(.*[gc]\+\+)|(clang)`
 ![image](https://user-images.githubusercontent.com/2252524/186017814-419d8f62-b1a8-4352-995d-8bdaf6e68824.png)
