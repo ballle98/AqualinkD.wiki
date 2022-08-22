@@ -44,6 +44,8 @@ go to the debug page http://[ip address]/debug.html (see https://github.com/sfea
 4. Use these instructions to configure the toolchain https://stackoverflow.com/a/27180772/454658
    1. Unfortunately it's not obvious or intuitive, how to set the properties for a particular (cross-)toolchain, that should be bound to a project.  To make these property settings available, first go to the C++ Build/Builder Settings Tab in the project properties dialog and check the Generate Makefiles automatically option. Don't click the Apply or OK button now! 
    2. Proceed to the C++ Build->Settings sub page and fill in the cross-toolchain prefix, and path where the binaries are actually located.
+![image](https://user-images.githubusercontent.com/2252524/186009076-e33adce5-842b-43b7-8159-09308cdd9298.png)
+
    3. Go back to the C++ Build/Builder Settings Tab and uncheck the Generate Makefiles automatically
 5. Configure Build Output Parser compiler pattern https://help.eclipse.org/2020-06/index.jsp?topic=%2Forg.eclipse.cdt.doc.user%2Fconcepts%2Fcdt_c_scanner_discovery.htm
    1. Go to either "Window -> Preferences -> C/C++ -> Build -> Settings -> Discovery Tab -> CDT GCC Build Output Parser" or "Project -> Properties -> C/C++ General -> Preprocessor Include... -> Providers -> CDT GCC Build Output Parser"
