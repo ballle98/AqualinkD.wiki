@@ -39,7 +39,7 @@ go to the debug page http://[ip address]/debug.html (see https://github.com/sfea
 
 `"C:\Program Files (x86)\Sysprogs\SmarTTY\SmarTTY.exe" /UpdateSysroot:C:\SysGCC\raspberry64\aarch64-linux-gnu\sysroot`
 
-2. import project from github 
+2. import project from github.  If you clone project using git import as general git project then convert to C/C++ project
 3. configure as makefile project
 4. Use these instructions to configure the toolchain https://stackoverflow.com/a/27180772/454658
    1. Unfortunately it's not obvious or intuitive, how to set the properties for a particular (cross-)toolchain, that should be bound to a project.  To make these property settings available, first go to the C++ Build/Builder Settings Tab in the project properties dialog and check the Generate Makefiles automatically option. Don't click the Apply or OK button now! 
