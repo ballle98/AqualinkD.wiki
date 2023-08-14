@@ -69,6 +69,8 @@ rebuild the code with debug symbols, and turn on address sanitize (we're looking
 
     make DBG="-g -O0 -fsanitize=address -static-libasan"
     make install
+    export ASAN_OPTIONS=abort_on_error=1
+    aqualinkd -v -d -c /etc/aqualinkd.conf
 
 when it crashes "sudo -i" to become root, run gbd and dump the back trace with the bt command
 
