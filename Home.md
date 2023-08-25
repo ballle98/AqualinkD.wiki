@@ -78,3 +78,7 @@ when it crashes "sudo -i" to become root, run gbd and dump the back trace with t
     ls
     gdb /home/pi/git/AqualinkD/release/aqualinkd core-aqualinkd-sig11-user0-group0-pid386-time1554347133
     bt
+
+## Eclipse remove file explorer
+
+![image](https://github.com/ballle98/AqualinkD/assets/2252524/7c4cb5ad-5f05-4d55-b84d-0e7993592de2)
