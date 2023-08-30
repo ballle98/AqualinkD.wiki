@@ -39,6 +39,10 @@ go to the debug page http://[ip address]/debug.html (see https://github.com/sfea
 
 `"C:\Program Files (x86)\Sysprogs\SmarTTY\SmarTTY.exe" /UpdateSysroot:C:\SysGCC\raspberry64\aarch64-linux-gnu\sysroot`
 
+or
+
+`"C:\Program Files (x86)\Sysprogs\SmarTTY\SmarTTY.exe" /UpdateSysroot:C:\SysGCC\raspberry\arm-linux-gnueabihf\sysroot`
+
 2. import project from github.  If you clone project using git import as general git project then convert to C/C++ project
 3. configure as makefile project
 4. Use these instructions to configure the toolchain https://stackoverflow.com/a/27180772/454658
@@ -49,7 +53,11 @@ go to the debug page http://[ip address]/debug.html (see https://github.com/sfea
    3. Go back to the "C++ Build:Builder Settings" Tab and uncheck the Generate Makefiles automatically
    4. Override the compiler in "C++ Build:Behavior" Tab.  Build arguments set to 
 
-`CC=aarch64-linux-gnu-gcc GCCFLAGS="-Wall -g -O0 -fsanitize=address -static-libasan" -j`
+`CC=aarch64-linux-gnu-gcc GCCFLAGS="-Wall -g -Og -fsanitize=address -static-libasan" -j`
+
+or
+
+`CC=arm-linux-gnueabihf-gcc GCCFLAGS="-Wall -g -Og -fsanitize=address -static-libasan" -j`
 
 ![image](https://user-images.githubusercontent.com/2252524/186011589-3283dd89-9c5d-4047-808b-c51764fffa61.png)
 
@@ -67,7 +75,7 @@ You can follow these instructions to enable core files https://pve.proxmox.com/w
 
 rebuild the code with debug symbols, and turn on address sanitize (we're looking for memory corruption)
 
-    make DBG="-g -O0 -fsanitize=address -static-libasan"
+    make DBG="-g -Og -fsanitize=address -static-libasan"
     make install
     export ASAN_OPTIONS=abort_on_error=1
     aqualinkd -v -d -c /etc/aqualinkd.conf
