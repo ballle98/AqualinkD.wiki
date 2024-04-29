@@ -11,7 +11,7 @@ see also https://github.com/sfeakes/AqualinkD/wiki
 
 ## Install
 
-    sudo apt-get install git
+    sudo apt-get install git libsystemd-dev
     cd ~
     mkdir git
     cd git
