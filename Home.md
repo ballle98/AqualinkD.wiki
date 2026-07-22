@@ -6,6 +6,7 @@
   * [Cross Compile with WSL and VS Code](#cross-compile-with-wsl-and-vs-code)
   * [Cross Compile and Eclipse IDE](#cross-compile-and-eclipse-ide)
   * [Enable Core Dumps](#enable-core-dumps)
+  * [Programming Threads and Command Queues](Programming-Threads-and-Command-Queues) — threading, RS485 command flow, and PDA synchronization design
   * [Performance Baseline](Performance-Baseline) — v2.3.7 reference timings for rebase comparison
 
 # Install, Configuration
