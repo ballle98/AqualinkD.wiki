@@ -2,6 +2,7 @@
   * [Install](#install)
   * [run in foreground with logging](#run-in-foreground-with-logging)
   * [capture logs from the browser](#capture-logs-from-the-browser)
+  * [openHAB MQTT discovery](OpenHAB-MQTT-Discovery) — discover AqualinkD through openHAB's Home Assistant binding
 - [Developer instructions](#developer-instructions)
   * [Cross Compile with WSL and VS Code](#cross-compile-with-wsl-and-vs-code)
   * [Cross Compile and Eclipse IDE](#cross-compile-and-eclipse-ide)
