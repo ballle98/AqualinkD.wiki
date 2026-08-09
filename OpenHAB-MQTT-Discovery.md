@@ -20,11 +20,16 @@ Set the MQTT connection in `/etc/aqualinkd.conf`. For example:
 mqtt_address=mqtt://192.0.2.10:1883
 mqtt_user=your-user
 mqtt_passwd=your-password
+```
+
+The topic settings do not normally need to be configured. AqualinkD defaults to:
+
+```ini
 mqtt_aq_topic=aqualinkd
 mqtt_discovery_topic=homeassistant
 ```
 
-`homeassistant` is AqualinkD's default discovery prefix, so `mqtt_discovery_topic` may also be left unset. Do not set it to `discovery` unless the openHAB Home Assistant Thing is manually configured to use that non-default prefix.
+Only set them when overriding those defaults. In particular, do not set `mqtt_discovery_topic` to `discovery` unless the openHAB Home Assistant Thing is manually configured to use that non-default prefix.
 
 Restart AqualinkD after changing its configuration:
 
