@@ -83,6 +83,35 @@ Because the configurations are retained, existing messages should be printed imm
 - Restart AqualinkD to republish its discovery configurations.
 - Confirm that MQTT discovery is enabled on the openHAB broker and scan the Inbox again.
 
+### Restart openHAB after installing the Home Assistant binding
+
+On openHAB 5.2.1, installing the Home Assistant binding into a running system may leave its embedded GraalPy runtime unavailable. The MQTT Broker Thing can be online with discovery enabled, and valid retained AqualinkD messages can exist under `homeassistant/#`, but nothing appears in the Inbox. The openHAB log then contains an error similar to:
+
+```text
+HomeAssistantPythonBridge: Error during instantiation
+Caused by: java.lang.IllegalArgumentException:
+Could not find option with name python.Executable.
+```
+
+Restart openHAB after installing the binding so its GraalPy dependencies start before the Home Assistant discovery service:
+
+```shell
+sudo systemctl restart openhab
+```
+
+Wait until the openHAB UI is fully available, then scan the Inbox again. If the binding still does not react to retained discovery messages:
+
+1. Restart the Home Assistant binding by uninstalling and reinstalling it from **Settings > Add-ons > Bindings**. This is equivalent to restarting only its bundle after the GraalPy bundles are active.
+2. Restart AqualinkD to publish the discovery messages again:
+
+   ```shell
+   sudo systemctl restart aqualinkd
+   ```
+
+3. Refresh the openHAB Inbox. AqualinkD should appear as one grouped device.
+
+This recovery was verified with openHAB 5.2.1 and AqualinkD 3.1.1 Dev2. After restarting openHAB and the Home Assistant binding, a new discovery publication produced the `homeassistant:device:<broker>:AqualinkD` Inbox entry.
+
 If the Thing is discovered but a particular channel does not work, record the openHAB and AqualinkD versions, the component type, its discovery configuration topic and payload, and its state/command MQTT traffic in [ballle98/AqualinkD#108](https://github.com/ballle98/AqualinkD/issues/108).
 
 ## References
